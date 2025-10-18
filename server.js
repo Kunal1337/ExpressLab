@@ -4,10 +4,7 @@ const port = process.env.PORT || 3001;
 // create an express app
 const app = express();
 
-const employeeList = [
-  { id: 1, name: 'John Doe', position: 'Software Engineer' },
-  { id: 2, name: 'Jane Smith', position: 'Project Manager' },
-];
+
 
 
 app.use(express.json());
@@ -56,25 +53,29 @@ app.get('/api/employees/:id', (req, res) => {
 });
 
 app.post('/api/employees', (req, res) => {
-  const { employee_id, name, email } = req.body;
-  const newEmployee = { employee_id, name, email };
+  const { name, position } = req.body;
+  const newEmployee = { 
+    id: employees.length + 1, 
+    name, 
+    position 
+  };
   employees.push(newEmployee);
   res.status(201).json(newEmployee);
 });
 
-app.put('/api/employees/:employee_id', (req, res) => {
-  const { employee_id } = req.params;
-  const { name, email } = req.body;
-  const updatedEmployee = { employee_id, name, email };
+app.put('/api/employees/:id', (req, res) => {
+  const { id } = req.params;
+  const { name, position } = req.body;
+  const updatedEmployee = { id: parseInt(id), name, position };
   employees = employees.map(employee => 
-    (employee.employee_id === employee_id ? updatedEmployee : employee)
+    (employee.id == id ? updatedEmployee : employee)
   );
   res.json(updatedEmployee);
 });
 
-app.delete('/api/employees/:employee_id', (req, res) => {
-  const { employee_id } = req.params;
-  employees = employees.filter(employee => employee.employee_id !== employee_id);
+app.delete('/api/employees/:id', (req, res) => {
+  const { id } = req.params;
+  employees = employees.filter(employee => employee.id != id);
   res.status(204).send();
 });
 
